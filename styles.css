@@ -1486,7 +1486,7 @@ html:not(:lang(ar)) .hdr__word { font-size: inherit; letter-spacing: 0; }
 /* dirección: foto de fondo */
 .ctile--addr { grid-column: 1 / -1; min-height: 17rem; justify-content: flex-end; border: 0; color: var(--cream); background: var(--ink); }
 .ctile--addr .ctile__icon { position: absolute; top: 1.4rem; inset-inline-start: 1.4rem; background: var(--sun); color: var(--ink); }
-.ctile__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: scale .9s cubic-bezier(.23, 1, .32, 1); }
+.ctile__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; transition: scale .9s cubic-bezier(.23, 1, .32, 1); }
 .ctile--addr::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14, 26, 28, .15) 0%, rgba(14, 26, 28, .88) 75%); }
 .ctile--addr .ctile__label { color: var(--sun-soft); }
 .ctile__text { font-family: var(--serif); font-size: clamp(1.15rem, 1.9vw, 1.5rem); font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
