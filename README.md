@@ -1,87 +1,89 @@
-# C.F.C.P Marchica
+# C.F.C.P Marchica · v2 «Le disque»
 
-Web de C.F.C.P Marchica (Centre de Formation des Conducteurs Professionnels),
-centro de formación para la carte professionnelle en Nador. Página única en
-**francés** (idioma principal) con versión en **inglés, español y alemán**
-(selector «FR» arriba a la derecha y enlaces en el pie).
+Web de C.F.C.P Marchica (Centre de Formation des Conducteurs Professionnels,
+Nador), publicada en https://cfcmarchica.com desde GitHub Pages. Versión
+«Le disque» (28-11-2026). El proyecto de trabajo (herramientas, fuentes de las
+fotos, DESIGN.md) está en `../cfcmarchica-v2`; aquí solo va lo publicable.
 
-Colores del logo: ámbar `#E7963F` (sol), gris `#7A7A7A` (carretera) y verde
-`#348F82` (laguna Marchica), sobre papel cálido y tinta verde muy oscura.
-Tipografías: Plus Jakarta Sans (titulares) e Inter (texto).
+Idiomas: **francés** (el original, en `index.html`) y **árabe** (RTL, en
+`lib/ar.js`). Enlace directo a la versión árabe: `?lang=ar`.
+
+## Idea
+
+La web es el registro de la jornada de un conductor profesional: un disco de
+tacógrafo. En la portada, el disco marca la hora real de Nador, la franja de
+apertura (lunes a sábado, de 9 a 17) y dice si el centro está abierto o
+cerrado ahora. El mismo lenguaje de instrumento (escala de 24 h, trazo ámbar,
+aguja) aparece en el disco del programa y en el eje de la inscripción.
+
+Colores del logo: verde laguna (`#0E3F3B` como campo, `#348F82` el del logo),
+ámbar `#E7963F` solo para lo que está vivo o es la acción principal, y gris
+carretera para las escalas. Tipografías: Barlow (latín) y Noto Kufi Arabic /
+Noto Sans Arabic (árabe, solo se cargan en árabe). Sistema completo en
+`DESIGN.md`.
 
 ## Ver la web
 
-Doble clic en `index.html`, o con un servidor local:
+Con el servidor local `cfcmarchica-v2` del panel de vista previa (puerto 8911)
+o con cualquier servidor estático:
 
-    python3 -m http.server 8765
+    npx serve .
 
-y abrir http://localhost:8765
+## Secciones
 
-## Publicar
-
-Web estática, sin instalación ni compilación: sube todo el contenido de esta
-carpeta (incluido `.htaccess`) a `public_html` en Hostinger, a GitHub Pages o a
-cualquier hosting estático.
+1. Portada: vídeo de carretera, titular, WhatsApp, llamada y el disco en vivo.
+2. Formations: los cuatro vehículos dibujados a la misma escala (taxi,
+   minibus, autocar, poids lourd); «Choisir cette formation» rellena el
+   mensaje de WhatsApp.
+3. Programme: disco de cuatro sectores sincronizado con los cuatro capítulos.
+4. Le centre: mosaico con las fotos reales (aula, enseña, despacho).
+5. Inscription: eje con los cuatro pasos y la lista del expediente (indicativa).
+6. Les 5 règles d'or: las que el centro publicó en su Instagram.
+7. Contact: edificio junto a Diamanda, dirección, horario con el día de hoy,
+   teléfonos, mapa bajo demanda y el compositor de mensaje de WhatsApp.
 
 ## Dónde cambiar los datos
 
-- `index.html`: textos en francés, teléfonos, dirección, Instagram, Facebook y mapa.
-- `lib/i18n-en.js`, `lib/i18n-es.js`, `lib/i18n-de.js`: los mismos textos en
-  inglés, español y alemán (cada clave corresponde a un `data-i18n` del HTML),
-  más el mensaje de WhatsApp y las preguntas del quiz en ese idioma.
-- `lib/manifest.js`: número de WhatsApp, horario y días de apertura (`hours`),
-  mensajes de WhatsApp y quiz en francés, y textos que pinta el JavaScript.
-- `styles.css`: colores y tipografías (variables al principio del archivo).
+- `index.html`: textos en francés, teléfonos, dirección, horario de la tabla.
+- `lib/ar.js`: los mismos textos en árabe (cada clave es un `data-i18n`),
+  más los textos que pinta el JavaScript y el mensaje de WhatsApp en árabe.
+- `main.js`: número de WhatsApp (`WA`), horario del disco (`HOURS`) y los
+  textos del JavaScript en francés (`FR`, `MSG_FR`).
+- `styles.css`: colores y medidas (variables al principio).
 
-Al cambiar CSS o JS, actualiza el `?v=…` de las etiquetas `<link>` y
-`<script>` de `index.html` para que el navegador no use la versión en caché.
+Al cambiar CSS o JS, actualiza el `?v=…` de `index.html` para evitar la caché.
 
-## El vídeo de la portada
+## Fotos y vídeo (origen)
 
-Cuatro planos en `assets/video/` que se funden uno tras otro (8 s cada uno) y
-una barra abajo a la derecha que muestra el avance y permite saltar de plano:
+- Aula, entrada: fotos del propietario en la ficha de Google, heredadas de la v1.
+- Enseña luminosa, edificio y despacho: ficha de Google Business del centro,
+  descargadas el 28-11-2026; originales en `_fuentes/google/` (no se publica),
+  recortes con `node tools/imagenes.mjs`.
+- Vídeo de portada: Mixkit 1945 (licencia gratuita), `clip-bus-480.mp4` es la
+  versión ligera para móvil (854×480).
+- Cada imagen lleva su origen incrustado en los metadatos.
 
-| Archivo | Plano | Origen |
-| --- | --- | --- |
-| `clip-bus.mp4` | Autobuses en autopista al amanecer, vista aérea | Mixkit 1945 |
-| `clip-nuit.mp4` | Conductor de camión de noche | Mixkit 17228 |
-| `clip-autoroute.mp4` | Camión de carga en autopista | Mixkit 28787 |
-| `clip-volant.mp4` | Manos al volante | Mixkit 33327 |
+## Herramientas (solo desarrollo, carpeta `tools/`)
 
-Los vídeos de Mixkit (mixkit.co) tienen licencia gratuita que permite el uso
-comercial sin citar la fuente. En móvil (menos de 760 px) el primer plano es
-`clip-volant.mp4` (el más ligero, 2,3 MB) y el autobús pasa al último lugar,
-para que la portada cargue antes con datos móviles. Cada `.webp` con el mismo nombre es su portada
-(se ve mientras carga el vídeo y cuando el móvil ahorra datos). Para poner un
-vídeo propio del centro, sustituye un `.mp4` y su `.webp` manteniendo el nombre.
+- `captura.mjs`: capturas con Chrome (`node tools/captura.mjs URL salida 1440,390 [--vista]`).
+- `a11y.mjs`: auditoría axe-core. `imagenes.mjs`, `hoja.mjs`, `trozos.mjs`.
+- Usan `sharp`, `puppeteer-core` y `axe-core` del `node_modules` de
+  `../la-pelu/tools`; si no está, `npm i sharp puppeteer-core axe-core` en `tools/`.
 
-## Fotos
+## Publicar
 
-Las fotos de la sala están en `assets/img/` en WebP, en dos tamaños cada una.
-Aparecen en las tarjetas del centro, en la sección que crece hasta llenar la
-pantalla, en el panel del programa y en la galería.
-`assets/img/partage.jpg` es la imagen que aparece al compartir el enlace en
-WhatsApp o redes.
-
-## Animaciones
-
-Todas en `main.js` (JavaScript clásico, sin librerías): vídeo por planos,
-titulares que suben palabra a palabra, foto que crece con el scroll, cinta de
-oficios que reacciona a la velocidad del scroll, galería que avanza en
-horizontal en escritorio, programa que avanza solo, carretera del recorrido con
-el coche, contadores, inclinación 3D y botones magnéticos (solo con ratón).
-
-## GPS del contacto
-
-Pantalla de navegación decorativa: ruta animada con un coche, brújula que sigue
-al ratón y botón «Lancer l'itinéraire» que abre Google Maps. La pestaña
-«Carte» carga el mapa de Google solo cuando se abre.
+Editar en `../cfcmarchica-v2`, copiar aquí los archivos de la web y hacer
+push a `main`. No borrar `CNAME` ni `googledb9d5afee9c70e9a.html`
+(verificación de Search Console).
 
 ## Pendiente de confirmar con el centro
 
-- Días de apertura: la web considera abierto de lunes a sábado de 9 h a 17 h
-  (`hours.openDays` en `lib/manifest.js`).
-- Enlace exacto de la página de Facebook (ahora lleva a una búsqueda de «CFC Marchica»).
-- Ubicación exacta en el mapa (apunta a la ficha de Google del centro).
-- Si se cambia de dominio: actualizar `og:url`, `og:image` y `canonical` en
-  `index.html` (ahora apuntan a https://cfcmarchica.com/).
+- Dirección: Google dice «Appt 5, Lot Alsaada Imm» (la que se usa) y el
+  Instagram dice «Immeuble Benamar, RDC n° 2»; conviene unificarlas.
+- Instagram nombra «Véhicules utilitaires»; la web sigue la lista de Google
+  (taxi, autocar, poids lourd, minibus).
+- Lista de documentos del expediente: es indicativa, confirmar la oficial.
+- No hay precios, fechas de sesión ni duraciones publicadas: la web los
+  pregunta por WhatsApp y no los inventa.
+- Las reseñas de Google no se muestran: son pocas, casi sin texto y varias
+  de personas cercanas a la agencia.

@@ -5,3 +5,6 @@ tools/video/frames/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Fichas de procedencia de las imágenes (solo desarrollo, viven en ../cfcmarchica-v2)
+assets/**/*.json
