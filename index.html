@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Carte professionnelle à Nador : taxi, autocar, poids lourd, minibus · C.F.C.P Marchica</title>
-<meta name="description" content="C.F.C.P Marchica, premier centre de formation des conducteurs professionnels à Nador : carte professionnelle taxi, autocar, poids lourd et minibus. Cours théoriques et pratiques, du lundi au samedi de 9 h à 17 h.">
+<title>Carte professionnelle conducteur à Nador · CFC Marchica</title>
+<meta name="description" content="Formation à la carte professionnelle à Nador : taxi, autocar, poids lourd et minibus. Cours théoriques et pratiques, du lundi au samedi.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0E3F3B">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Carte professionnelle à Nador · C.F.C.P Marchica">
+<meta property="og:title" content="Carte professionnelle conducteur à Nador · CFC Marchica">
 <meta property="og:description" content="Le premier centre de formation des conducteurs professionnels de Nador : taxi, autocar, poids lourd et minibus.">
 <meta property="og:site_name" content="C.F.C.P Marchica">
 <meta property="og:url" content="https://cfcmarchica.com/">
@@ -18,28 +18,22 @@
 <meta property="og:locale:alternate" content="ar_MA">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://cfcmarchica.com/">
+<link rel="alternate" hreflang="fr" href="https://cfcmarchica.com/">
+<link rel="alternate" hreflang="ar" href="https://cfcmarchica.com/ar/">
+<link rel="alternate" hreflang="x-default" href="https://cfcmarchica.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/video/clip-bus.webp" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261128-6">
+<link rel="stylesheet" href="styles.css?v=20261205-1">
 <script>
 document.documentElement.classList.add("js");
-(function () {
-  var m = /[?&]lang=(ar|fr)(?:&|$)/.exec(location.search), saved = null;
-  try { if (m) localStorage.setItem("cfc-lang", m[1]); saved = localStorage.getItem("cfc-lang"); } catch (e) {}
-  var ar = m ? m[1] === "ar" : saved === "ar";
-  if (!ar) return;
-  document.documentElement.lang = "ar";
-  document.documentElement.dir = "rtl";
-  var l = document.createElement("link");
-  l.rel = "stylesheet";
-  l.href = "https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap";
-  l.setAttribute("data-ar-fonts", "");
-  document.head.appendChild(l);
-})();
+/* los enlaces antiguos ?lang=ar llevan a la pagina arabe */
+if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location.hash);
 </script>
 <script type="application/ld+json">
 {
@@ -74,10 +68,10 @@ document.documentElement.classList.add("js");
     "@type": "OfferCatalog",
     "name": "Formations à la carte professionnelle",
     "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Carte professionnelle taxi" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Carte professionnelle autocar" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Carte professionnelle poids lourd" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Carte professionnelle minibus" } }
+      { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Carte professionnelle taxi", "description": "Petit et grand taxi. En ville ou entre les villes, vos passagers comptent sur votre conduite.", "provider": { "@id": "https://cfcmarchica.com/#centre" } } },
+      { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Carte professionnelle autocar", "description": "Transport de voyageurs. Des dizaines de passagers à bord : la sécurité passe avant tout.", "provider": { "@id": "https://cfcmarchica.com/#centre" } } },
+      { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Carte professionnelle poids lourd", "description": "Transport de marchandises. Chargement, freinage, angles morts : maîtriser un véhicule de plusieurs tonnes.", "provider": { "@id": "https://cfcmarchica.com/#centre" } } },
+      { "@type": "Offer", "itemOffered": { "@type": "Course", "name": "Carte professionnelle minibus", "description": "Transport touristique et du personnel. Touristes ou salariés : un trajet sûr, ponctuel et confortable.", "provider": { "@id": "https://cfcmarchica.com/#centre" } } }
     ]
   },
   "sameAs": ["https://www.instagram.com/cfcmarchica/"]
@@ -164,8 +158,8 @@ document.documentElement.classList.add("js");
     </nav>
     <div class="hdr__end">
       <div class="langs" role="group" aria-label="Langue" data-i18n-attr="aria-label:lang.aria">
-        <button type="button" class="langs__btn" data-set-lang="fr" lang="fr" aria-pressed="true">FR</button>
-        <button type="button" class="langs__btn" data-set-lang="ar" lang="ar" aria-pressed="false">عربي</button>
+        <a class="langs__btn" href="/" hreflang="fr" lang="fr" data-set-lang="fr" aria-current="true">FR</a>
+        <a class="langs__btn" href="/ar/" hreflang="ar" lang="ar" data-set-lang="ar">عربي</a>
       </div>
       <a class="btn btn--amber btn--sm hdr__wa" href="https://wa.me/212755846785" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
       <button class="hdr__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
@@ -541,8 +535,8 @@ document.documentElement.classList.add("js");
   <div class="wrap foot__base">
     <p>© <span data-year>2026</span> C.F.C.P Marchica</p>
     <div class="langs langs--foot" role="group" aria-label="Langue" data-i18n-attr="aria-label:lang.aria">
-      <button type="button" class="langs__btn" data-set-lang="fr" lang="fr" aria-pressed="true">Français</button>
-      <button type="button" class="langs__btn" data-set-lang="ar" lang="ar" aria-pressed="false">العربية</button>
+      <a class="langs__btn" href="/" hreflang="fr" lang="fr" data-set-lang="fr" aria-current="true">Français</a>
+      <a class="langs__btn" href="/ar/" hreflang="ar" lang="ar" data-set-lang="ar">العربية</a>
     </div>
     <a class="foot__sign" href="https://benamar.es/" target="_blank" rel="noopener"><span class="sr-only">BENAMAR</span>
       <svg class="foot__sign-logo" viewBox="0 0 480 80" aria-hidden="true" focusable="false">
@@ -574,7 +568,6 @@ document.documentElement.classList.add("js");
   <button type="button" class="lightbox__btn lightbox__close" data-lightbox-close aria-label="Fermer" data-i18n-attr="aria-label:lb.close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
 </dialog>
 
-<script defer src="lib/ar.js?v=20261128-2"></script>
-<script defer src="main.js?v=20261128-7"></script>
+<script defer src="main.js?v=20261205-1"></script>
 </body>
 </html>

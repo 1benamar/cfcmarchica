@@ -147,12 +147,13 @@ html[lang="ar"] h1, html[lang="ar"] h2 { line-height: 1.35; }
 .hdr__end { display: flex; align-items: center; gap: 12px; }
 .langs { display: inline-flex; border: 1px solid rgba(255, 255, 255, .32); border-radius: var(--radius); }
 .langs__btn {
+  display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
   min-height: 34px; min-width: 44px; padding: 0 10px; border: 0; background: none;
   font-weight: 600; font-size: .875rem; color: var(--on-dark-2);
 }
 .langs__btn[lang="ar"] { font-family: var(--font-ar-head); font-weight: 500; }
-.langs__btn[aria-pressed="true"] { background: var(--white); color: var(--lagoon-800); }
-.langs__btn:not([aria-pressed="true"]):hover { color: var(--white); background: rgba(255, 255, 255, .08); }
+.langs__btn[aria-current="true"] { background: var(--white); color: var(--lagoon-800); }
+.langs__btn:not([aria-current="true"]):hover { color: var(--white); background: rgba(255, 255, 255, .08); }
 .hdr__menu {
   display: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px;
   border: 1px solid rgba(255, 255, 255, .32); border-radius: var(--radius); background: none; font-weight: 600; font-size: .9375rem;
@@ -171,7 +172,7 @@ html[lang="ar"] h1, html[lang="ar"] h2 { line-height: 1.35; }
   .brand__word small { display: none; }
   .brand__word b { font-size: 1rem; }
   .hdr .langs { border: 0; }
-  .hdr .langs__btn[aria-pressed="true"] { display: none; }
+  .hdr .langs__btn[aria-current="true"] { display: none; }
   .hdr .langs__btn { min-height: 40px; border: 1px solid rgba(255, 255, 255, .32); border-radius: var(--radius); }
   .hdr__wa span, .hdr__menu span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hdr__wa { padding: 0 10px; }

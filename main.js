@@ -11,10 +11,6 @@
   if (captura) root.classList.add("captura");
   function safe(fn, name) { try { fn(); } catch (e) { console.warn("[" + name + "]", e); } }
   function fill(str, map) { return String(str).replace(/\{(\w+)\}/g, function (_, k) { return map[k] != null ? map[k] : ""; }); }
-  var store = {
-    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* modo privado */ } }
-  };
   function el(tag, attrs, parent) {
     var n = doc.createElementNS(SVGNS, tag);
     for (var k in attrs) n.setAttribute(k, attrs[k]);
@@ -66,83 +62,22 @@
   if (AR && AR.js) { AR.js["today.open"] = "مفتوح"; AR.js["today.closed"] = "مغلق"; }
 
   var lang = root.lang === "ar" && AR ? "ar" : "fr";
-  var listeners = [];
+
   function t(key, map) {
     var src = lang === "ar" && AR ? AR.js : FR;
     var v = src[key] != null ? src[key] : FR[key];
     return map ? fill(v, map) : v;
   }
   function msgPack() { return lang === "ar" && AR ? AR.msg : MSG_FR; }
-  function onLang(fn) { listeners.push(fn); }
 
-  /* ---------- Idioma: francés (original del HTML) y árabe ---------- */
-  var frTitle = doc.title;
-  function captureFr() {
-    $$("[data-i18n]").forEach(function (n) { n.__fr = n.innerHTML; });
-    $$("[data-i18n-attr]").forEach(function (n) {
-      n.__frAttr = {};
-      n.getAttribute("data-i18n-attr").split(",").forEach(function (pair) {
-        var a = pair.split(":")[0];
-        n.__frAttr[a] = n.getAttribute(a);
-      });
-    });
-  }
-  function loadArFonts() {
-    if ($("link[data-ar-fonts]")) return;
-    var l = doc.createElement("link");
-    l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap";
-    l.setAttribute("data-ar-fonts", "");
-    doc.head.appendChild(l);
-  }
-  function applyLang(next, animate) {
-    lang = next === "ar" && AR ? "ar" : "fr";
-    if (lang === "ar") loadArFonts();
-    root.lang = lang;
-    root.dir = lang === "ar" ? "rtl" : "ltr";
-    var page = lang === "ar" ? AR.page : null;
-    $$("[data-i18n]").forEach(function (n) {
-      var k = n.getAttribute("data-i18n");
-      n.innerHTML = page && page[k] != null ? page[k] : n.__fr;
-    });
-    $$("[data-i18n-attr]").forEach(function (n) {
-      n.getAttribute("data-i18n-attr").split(",").forEach(function (pair) {
-        var p = pair.split(":"), a = p[0], k = p[1];
-        n.setAttribute(a, page && page[k] != null ? page[k] : n.__frAttr[a]);
-      });
-    });
-    doc.title = lang === "ar" ? AR.title : frTitle;
-    $$("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false"); });
-    listeners.forEach(function (fn) { safe(fn, "lang"); });
-    if (animate && !reduced) recompose();
-  }
-  /* Al cambiar de idioma, los titulares visibles se recomponen fila a fila */
-  function recompose() {
-    var vh = window.innerHeight, r = 0;
-    $$("[data-recompose], .chapter__btn, .vehicle h3, .step h3").forEach(function (n) {
-      var b = n.getBoundingClientRect();
-      if (b.bottom < 0 || b.top > vh) return;
-      n.classList.remove("recompose");
-      void n.offsetWidth;
-      n.style.setProperty("--r", r++);
-      n.classList.add("recompose");
-    });
-    $$("main p, .hdr__nav a").forEach(function (n) {
-      var b = n.getBoundingClientRect();
-      if (b.bottom < 0 || b.top > vh) return;
-      n.classList.remove("refade"); void n.offsetWidth; n.classList.add("refade");
-    });
-  }
+
+  /* ---------- Idioma: cada uno tiene su página (/ en francés, /ar/ en árabe) ---------- */
   function initI18n() {
-    captureFr();
-    if (lang === "ar") applyLang("ar", false);
-    $$("[data-set-lang]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var next = b.getAttribute("data-set-lang");
-        if (next === lang) return;
-        store.set("cfc-lang", next);
-        applyLang(next, true);
-      });
+    /* texto original de la página, para restaurarlo después de que el JavaScript lo cambie */
+    $$("[data-i18n]").forEach(function (n) { n.__orig = n.innerHTML; });
+    /* al cambiar de idioma se conserva la sección que se está mirando */
+    $$("a[data-set-lang]").forEach(function (a) {
+      a.addEventListener("click", function () { a.hash = location.hash; });
     });
   }
 
@@ -253,7 +188,6 @@
     }
     update();
     setInterval(update, 30000);
-    onLang(update);
 
     /* tabla de horarios: el día de hoy */
     var rows = $$("[data-hours] tr");
@@ -270,7 +204,6 @@
     }
     today();
     setInterval(today, 60000);
-    onLang(today);
   }
 
   /* ---------- Vídeo de la portada: solo si se ve y sin ahorro de datos ---------- */
@@ -288,11 +221,16 @@
         if (p && p.catch) p.catch(function () {});
       } else if (!v.paused) v.pause();
     }
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; sync(); }, { threshold: .15 }).observe(v);
-    } else { visible = true; sync(); }
-    doc.addEventListener("visibilitychange", sync);
-    window.addEventListener("focus", sync);
+    function start() {
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) { visible = es[0].isIntersecting; sync(); }, { threshold: .15 }).observe(v);
+      } else { visible = true; sync(); }
+      doc.addEventListener("visibilitychange", sync);
+      window.addEventListener("focus", sync);
+    }
+    /* el vídeo pesa: se pide cuando el resto de la página ya ha cargado */
+    if (doc.readyState === "complete") start();
+    else window.addEventListener("load", start);
   }
 
   /* ---------- Cabecera: menú en móvil y sección actual ---------- */
@@ -401,7 +339,6 @@
     }
     btns.forEach(function (b, j) { b.addEventListener("click", function () { select(j); }); });
     sectors.forEach(function (s, j) { s.addEventListener("click", function () { select(j); }); });
-    onLang(function () { faceTxt.textContent = $("span", btns[current]).textContent; });
     select(0);
   }
 
@@ -417,14 +354,13 @@
       box.classList.toggle("is-complete", n === 4);
       if (n === 0) {
         msg.setAttribute("data-i18n", "docs.0");
-        msg.innerHTML = lang === "ar" && AR ? AR.page["docs.0"] : msg.__fr;
+        msg.innerHTML = msg.__orig;
       } else {
         msg.removeAttribute("data-i18n");
         msg.textContent = t("docs." + n);
       }
     }
     inputs.forEach(function (i) { i.addEventListener("change", update); });
-    onLang(update);
   }
 
   /* ---------- Mensaje de WhatsApp ---------- */
@@ -461,7 +397,6 @@
         render();
       });
     });
-    onLang(render);
     render();
   }
 
@@ -487,11 +422,10 @@
       } else {
         frame.hidden = true; img.hidden = false;
         label.setAttribute("data-i18n", "c.map");
-        label.innerHTML = lang === "ar" && AR ? AR.page["c.map"] : label.__fr;
+        label.innerHTML = label.__orig;
       }
       btn.setAttribute("aria-pressed", showing ? "true" : "false");
     });
-    onLang(function () { if (showing) { label.textContent = t("map.back"); frame.title = t("map.title"); } });
   }
 
   /* ---------- Visor de fotos ---------- */
