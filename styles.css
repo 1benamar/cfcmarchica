@@ -493,7 +493,10 @@ html[lang="ar"] .pdisc-face span { font-family: var(--font-ar-head); }
   }
   .mbar a { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; color: var(--white); font-weight: 600; text-decoration: none; }
   .mbar__wa { background: var(--amber); color: var(--ink) !important; }
-  body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  .mbar { transition: transform .35s var(--ease), visibility 0s; }
+  .mbar.is-hidden { transform: translateY(100%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s .35s; }
+  /* el hueco para la barra lo pone el pie (mismo color), no el body: así no queda una franja clara al final */
+  .foot { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
 }
 
 /* Visor de fotos */
@@ -728,7 +731,7 @@ html[lang="ar"] .sec h2, html[lang="ar"] .regles h2 { letter-spacing: 0; }
   .hero__video { animation: breathe 26s ease-in-out infinite alternate; }
 
   /* disco: segundero y pulso */
-  .d-sec { animation: spin 60s linear infinite; }
+  .d-sec { animation: spin 60s steps(60) infinite; }   /* salta cada segundo, como un segundero: una sola repintada por segundo */
   .d-pulse { animation: pulse 2.4s var(--ease) 2s infinite; }
 
   /* lámina: el carril corre mientras la sección está a la vista */
@@ -767,6 +770,8 @@ html[lang="ar"] .sec h2, html[lang="ar"] .regles h2 { letter-spacing: 0; }
 
   /* horario: el punto vivo late */
   .hours tr.is-today.is-open th::before { animation: live 2s ease-in-out infinite; }
+  /* fuera de pantalla los bucles se paran (initLoops) */
+  .hero.is-off .hero__video, [data-disc].is-off .d-sec, [data-disc].is-off .d-pulse, [data-hours].is-off tr th::before { animation-play-state: paused; }
 
   /* WhatsApp de la barra móvil: aviso suave una vez */
   .mbar__wa .ico { animation: bump .8s var(--ease) 2.5s; }

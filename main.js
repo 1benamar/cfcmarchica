@@ -25,17 +25,17 @@
   var FR = {
     "open": "Ouvert",
     "closed": "Fermé",
-    "closes": "Ferme à {h} h",
-    "opens": "Ouvre à {h} h",
-    "opensTomorrow": "Ouvre demain à {h} h",
-    "opensDay": "Ouvre {d} à {h} h",
+    "closes": "Ferme à {h} h",
+    "opens": "Ouvre à {h} h",
+    "opensTomorrow": "Ouvre demain à {h} h",
+    "opensDay": "Ouvre {d} à {h} h",
     "days": ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
     "docs.1": "Un document, c'est un début.",
     "docs.2": "La moitié du chemin.",
     "docs.3": "Plus qu'un document.",
-    "docs.4": "Dossier prêt : passez nous voir.",
+    "docs.4": "Dossier prêt : passez nous voir.",
     "map.back": "Revenir à la photo",
-    "map.title": "Carte : C.F.C.P Marchica, Nador",
+    "map.title": "Carte : C.F.C.P Marchica, Nador",
     "today.open": "ouvert",
     "today.closed": "fermé"
   };
@@ -43,7 +43,7 @@
     hello: "Bonjour C.F.C.P Marchica",
     me: ", je m'appelle {n}",
     want: "Je souhaite {o}",
-    forma: " pour la formation « {f} »",
+    forma: " pour la formation « {f} »",
     nsp: " ; je ne sais pas encore quelle formation choisir",
     objets: {
       inscription: "m'inscrire",
@@ -198,7 +198,8 @@
         var th = r.querySelector("th");
         r.classList.toggle("is-today", on);
         r.classList.toggle("is-open", on && st.open);
-        if (on) { r.setAttribute("aria-current", "date"); th.setAttribute("data-now", st.open ? t("today.open") : t("today.closed")); }
+        // el domingo la fila ya pone «Fermé»: la etiqueta solo va en los días con horario
+        if (on) { r.setAttribute("aria-current", "date"); if (now.day === 0) th.removeAttribute("data-now"); else th.setAttribute("data-now", st.open ? t("today.open") : t("today.closed")); }
         else { r.removeAttribute("aria-current"); th.removeAttribute("data-now"); }
       });
     }
@@ -519,6 +520,21 @@
     });
   }
 
+  /* bucles (disco, vídeo, horario): solo corren mientras se ven; fuera de pantalla no gastan */
+  function initLoops() {
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle("is-off", !e.isIntersecting); });
+    });
+    $$(".hero, [data-disc], [data-hours]").forEach(function (n) { n.classList.add("is-off"); io.observe(n); });
+    // barra fija del móvil: aparece cuando los botones de la portada ya no se ven, para no taparlos
+    var cta = $(".hero__cta"), bar = $(".mbar");
+    if (cta && bar) {
+      bar.classList.add("is-hidden");
+      new IntersectionObserver(function (es) { bar.classList.toggle("is-hidden", es[0].isIntersecting || es[0].boundingClientRect.top > 0); }).observe(cta);
+    }
+  }
+
   safe(initI18n, "i18n");
   safe(initDisc, "disc");
   safe(initVideo, "video");
@@ -531,5 +547,6 @@
   safe(initLightbox, "lightbox");
   safe(initAxis, "axis");
   safe(initReveal, "reveal");
+  safe(initLoops, "loops");
   safe(function () { $$("[data-year]").forEach(function (n) { n.textContent = new Date().getFullYear(); }); }, "year");
 })();

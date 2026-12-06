@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/video/clip-bus.webp" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261205-1">
+<link rel="stylesheet" href="styles.css?v=20261206-1">
 <script>
 document.documentElement.classList.add("js");
 /* los enlaces antiguos ?lang=ar llevan a la pagina arabe */
@@ -192,7 +192,7 @@ if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location
     <div class="hero__field">
       <div class="hero__copy">
         <h1 class="hero__title" id="hero-title" data-i18n="hero.title" data-recompose>Votre carte professionnelle, à Nador</h1>
-        <p class="hero__lead" data-i18n="hero.lead">Taxi, autocar, poids lourd et minibus : cours théoriques et pratiques au premier centre de formation des conducteurs professionnels de Nador.</p>
+        <p class="hero__lead" data-i18n="hero.lead">Taxi, autocar, poids lourd et minibus : cours théoriques et pratiques au premier centre de formation des conducteurs professionnels de Nador.</p>
         <div class="hero__cta">
           <a class="btn btn--amber" href="https://wa.me/212755846785" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="cta.wa">Écrire sur WhatsApp</span></a>
           <a class="btn btn--line" href="tel:+212536380766"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="cta.call">Appeler</span><span class="btn__num" dir="ltr">05 36 38 07 66</span></a>
@@ -204,7 +204,7 @@ if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location
       <figcaption class="disc__face">
         <span class="disc__state" data-disc-state data-i18n="disc.days">Lundi au samedi</span>
         <span class="disc__detail" data-disc-detail data-i18n="disc.hours">9 h à 17 h</span>
-        <span class="sr-only" data-i18n="disc.sr">Horaires du centre : du lundi au samedi, de 9 h à 17 h. En ce moment :</span>
+        <span class="sr-only" data-i18n="disc.sr">Horaires du centre : du lundi au samedi, de 9 h à 17 h. En ce moment :</span>
         <span class="disc__clock" data-disc-clock-wrap hidden><span data-i18n="disc.now">Heure de Nador</span> <b data-disc-clock dir="ltr">--:--</b></span>
       </figcaption>
     </figure>
@@ -215,7 +215,7 @@ if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location
     <div class="ruler" aria-hidden="true"></div>
     <div class="wrap">
       <header class="sec__head">
-        <h2 id="t-formations" data-i18n="form.title" data-recompose>Quel véhicule conduisez-vous ?</h2>
+        <h2 id="t-formations" data-i18n="form.title" data-recompose>Quel véhicule conduisez-vous ?</h2>
         <p data-i18n="form.lead">La carte professionnelle est exigée pour transporter des personnes ou des marchandises. Choisissez la formation qui correspond à votre véhicule.</p>
       </header>
       <figure class="plate" data-plate>
@@ -233,7 +233,7 @@ if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location
           <polyline data-l="autocar" points="46.3,0 46.3,5 51.5,5 51.5,10" pathLength="1"/>
           <polyline data-l="poids" points="81.2,0 81.2,5 77.1,5 77.1,10" pathLength="1"/>
         </svg>
-        <figcaption class="plate__cap" id="plate-cap" data-i18n="form.plate">Les quatre véhicules, dessinés à la même échelle : un taxi de 4 m, un minibus de 6 m, un autocar de 12 m et un poids lourd de 16,5 m.</figcaption>
+        <figcaption class="plate__cap" id="plate-cap" data-i18n="form.plate">Les quatre véhicules, dessinés à la même échelle : un taxi de 4 m, un minibus de 6 m, un autocar de 12 m et un poids lourd de 16,5 m.</figcaption>
       </figure>
       <ol class="vehicles" role="list">
         <li class="vehicle" data-vehicle="taxi">
@@ -245,23 +245,23 @@ if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location
         <li class="vehicle" data-vehicle="minibus">
           <h3 data-i18n="v4.t">Minibus</h3>
           <p class="vehicle__sub" data-i18n="v4.s">Transport touristique et du personnel</p>
-          <p data-i18n="v4.d">Touristes ou salariés : un trajet sûr, ponctuel et confortable.</p>
+          <p data-i18n="v4.d">Touristes ou salariés : un trajet sûr, ponctuel et confortable.</p>
           <a class="link" href="#ecrire" data-choose="minibus"><span data-i18n="choose">Choisir cette formation</span><svg class="ico ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </li>
         <li class="vehicle" data-vehicle="autocar">
           <h3 data-i18n="v2.t">Autocar</h3>
           <p class="vehicle__sub" data-i18n="v2.s">Transport de voyageurs</p>
-          <p data-i18n="v2.d">Des dizaines de passagers à bord : la sécurité passe avant tout.</p>
+          <p data-i18n="v2.d">Des dizaines de passagers à bord : la sécurité passe avant tout.</p>
           <a class="link" href="#ecrire" data-choose="autocar"><span data-i18n="choose">Choisir cette formation</span><svg class="ico ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </li>
         <li class="vehicle" data-vehicle="poids">
           <h3 data-i18n="v3.t">Poids lourd</h3>
           <p class="vehicle__sub" data-i18n="v3.s">Transport de marchandises</p>
-          <p data-i18n="v3.d">Chargement, freinage, angles morts : maîtriser un véhicule de plusieurs tonnes.</p>
+          <p data-i18n="v3.d">Chargement, freinage, angles morts : maîtriser un véhicule de plusieurs tonnes.</p>
           <a class="link" href="#ecrire" data-choose="poids"><span data-i18n="choose">Choisir cette formation</span><svg class="ico ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </li>
       </ol>
-      <p class="formations__help"><span data-i18n="form.help">Vous hésitez entre deux formations ?</span> <a href="#ecrire" data-choose="nsp" data-i18n="form.help.link">Écrivez-nous, on vous oriente.</a></p>
+      <p class="formations__help"><span data-i18n="form.help">Vous hésitez entre deux formations ?</span> <a href="#ecrire" data-choose="nsp" data-i18n="form.help.link">Écrivez-nous, on vous oriente.</a></p>
     </div>
   </section>
 
@@ -277,7 +277,7 @@ if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location
         <ol class="chapters" role="list" data-chapters>
           <li class="chapter">
             <h3><button type="button" class="chapter__btn" aria-expanded="true" aria-controls="ch-1" data-chap="0"><svg class="ico" aria-hidden="true"><use href="#i-check-list"/></svg><span data-i18n="ch1.t">Contrôle quotidien</span></button></h3>
-            <div class="chapter__panel" id="ch-1"><p data-i18n="ch1.d">Le tour du véhicule avant chaque départ : pneus, freins, feux, niveaux et documents de bord.</p></div>
+            <div class="chapter__panel" id="ch-1"><p data-i18n="ch1.d">Le tour du véhicule avant chaque départ : pneus, freins, feux, niveaux et documents de bord.</p></div>
           </li>
           <li class="chapter">
             <h3><button type="button" class="chapter__btn" aria-expanded="false" aria-controls="ch-2" data-chap="1"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg><span data-i18n="ch2.t">Mécanique de base</span></button></h3>
@@ -285,11 +285,11 @@ if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location
           </li>
           <li class="chapter">
             <h3><button type="button" class="chapter__btn" aria-expanded="false" aria-controls="ch-3" data-chap="2"><svg class="ico" aria-hidden="true"><use href="#i-road"/></svg><span data-i18n="ch3.t">Sécurité routière</span></button></h3>
-            <div class="chapter__panel" id="ch-3" hidden><p data-i18n="ch3.d">Distances, vitesse, angles morts, fatigue : les règles qui protègent vos passagers, votre chargement et les autres usagers.</p></div>
+            <div class="chapter__panel" id="ch-3" hidden><p data-i18n="ch3.d">Distances, vitesse, angles morts, fatigue : les règles qui protègent vos passagers, votre chargement et les autres usagers.</p></div>
           </li>
           <li class="chapter">
             <h3><button type="button" class="chapter__btn" aria-expanded="false" aria-controls="ch-4" data-chap="3"><svg class="ico" aria-hidden="true"><use href="#i-aid"/></svg><span data-i18n="ch4.t">En cas d'accident</span></button></h3>
-            <div class="chapter__panel" id="ch-4" hidden><p data-i18n="ch4.d">Protéger, alerter, secourir : les bons gestes et les démarches à suivre après un accident de la circulation.</p></div>
+            <div class="chapter__panel" id="ch-4" hidden><p data-i18n="ch4.d">Protéger, alerter, secourir : les bons gestes et les démarches à suivre après un accident de la circulation.</p></div>
           </li>
         </ol>
       </div>
@@ -377,12 +377,12 @@ if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location
         <li class="step">
           <span class="step__dot" aria-hidden="true"></span>
           <h3 data-i18n="s4.t">Carte en main</h3>
-          <p data-i18n="s4.d">Formation terminée : vous êtes prêt à prendre la route en professionnel.</p>
+          <p data-i18n="s4.d">Formation terminée : vous êtes prêt à prendre la route en professionnel.</p>
         </li>
       </ol>
       <div class="dossier" data-docs>
         <div class="dossier__head">
-          <h3 data-i18n="docs.title">Votre dossier : cochez ce que vous avez déjà</h3>
+          <h3 data-i18n="docs.title">Votre dossier : cochez ce que vous avez déjà</h3>
           <p class="dossier__count" aria-live="polite"><span class="gauge" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b data-docs-count>0</b> / 4 <span data-docs-msg data-i18n="docs.0">Liste indicative, confirmée à l'inscription.</span></p>
         </div>
         <ul class="dossier__list" role="list">
@@ -496,7 +496,7 @@ if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location
           </label>
           <div class="composer__preview">
             <span class="field__label" data-i18n="w.preview">Votre message</span>
-            <p class="bubble" data-wa-preview aria-live="polite">Bonjour C.F.C.P Marchica, je souhaite m'inscrire pour la formation « taxi ».</p>
+            <p class="bubble" data-wa-preview aria-live="polite">Bonjour C.F.C.P Marchica, je souhaite m'inscrire pour la formation « taxi ».</p>
           </div>
           <button class="btn btn--amber composer__send" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="w.send">Envoyer sur WhatsApp</span></button>
         </form>
@@ -568,6 +568,6 @@ if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location
   <button type="button" class="lightbox__btn lightbox__close" data-lightbox-close aria-label="Fermer" data-i18n-attr="aria-label:lb.close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
 </dialog>
 
-<script defer src="main.js?v=20261205-1"></script>
+<script defer src="main.js?v=20261206-1"></script>
 </body>
 </html>
