@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/video/clip-bus.webp" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261207-1">
+<link rel="stylesheet" href="styles.css?v=20261207-3">
 <script>
 document.documentElement.classList.add("js");
 /* los enlaces antiguos ?lang=ar llevan a la pagina arabe */
@@ -303,24 +303,28 @@ if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location
       </figure>
       <ol class="vehicles" role="list">
         <li class="vehicle" data-vehicle="taxi">
+          <span class="vehicle__draw" aria-hidden="true"><svg class="plate__v" viewBox="0 0 43 15" style="--w:43"><use href="#v-taxi" width="43" height="15"/></svg></span>
           <h3 data-i18n="v1.t">Taxi</h3>
           <p class="vehicle__sub" data-i18n="v1.s">Petit et grand taxi</p>
           <p data-i18n="v1.d">En ville ou entre les villes, vos passagers comptent sur votre conduite.</p>
           <a class="link" href="#ecrire" data-choose="taxi"><span data-i18n="choose">Choisir cette formation</span><svg class="ico ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </li>
         <li class="vehicle" data-vehicle="minibus">
+          <span class="vehicle__draw" aria-hidden="true"><svg class="plate__v" viewBox="0 0 60 26" style="--w:60"><use href="#v-minibus" width="60" height="26"/></svg></span>
           <h3 data-i18n="v4.t">Minibus</h3>
           <p class="vehicle__sub" data-i18n="v4.s">Transport touristique et du personnel</p>
           <p data-i18n="v4.d">Touristes ou salariés : un trajet sûr, ponctuel et confortable.</p>
           <a class="link" href="#ecrire" data-choose="minibus"><span data-i18n="choose">Choisir cette formation</span><svg class="ico ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </li>
         <li class="vehicle" data-vehicle="autocar">
+          <span class="vehicle__draw" aria-hidden="true"><svg class="plate__v" viewBox="0 0 120 36" style="--w:120"><use href="#v-autocar" width="120" height="36"/></svg></span>
           <h3 data-i18n="v2.t">Autocar</h3>
           <p class="vehicle__sub" data-i18n="v2.s">Transport de voyageurs</p>
           <p data-i18n="v2.d">Des dizaines de passagers à bord : la sécurité passe avant tout.</p>
           <a class="link" href="#ecrire" data-choose="autocar"><span data-i18n="choose">Choisir cette formation</span><svg class="ico ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </li>
         <li class="vehicle" data-vehicle="poids">
+          <span class="vehicle__draw" aria-hidden="true"><svg class="plate__v" viewBox="0 0 165 40" style="--w:165"><use href="#v-poids" width="165" height="40"/></svg></span>
           <h3 data-i18n="v3.t">Poids lourd</h3>
           <p class="vehicle__sub" data-i18n="v3.s">Transport de marchandises</p>
           <p data-i18n="v3.d">Chargement, freinage, angles morts : maîtriser un véhicule de plusieurs tonnes.</p>
@@ -465,38 +469,48 @@ if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location
        respuesta, cambiarla también en el bloque FAQPage del <head> y en /ar/. -->
   <section class="sec faq" id="questions" aria-labelledby="t-faq">
     <div class="wrap faq__grid">
-      <header class="sec__head sec__head--start">
-        <h2 id="t-faq">Questions fréquentes sur la carte professionnelle</h2>
-        <p>Une autre question&nbsp;? <a class="faq__wa" href="https://wa.me/212755846785" target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a>.</p>
-      </header>
+      <div class="faq__side">
+        <header class="sec__head sec__head--start">
+          <h2 id="t-faq">Questions fréquentes sur la carte professionnelle</h2>
+          <p>L’essentiel à savoir avant de vous inscrire.</p>
+        </header>
+        <aside class="faq__help">
+          <p class="faq__help-t">Une autre question&nbsp;?</p>
+          <p>Le centre est ouvert du lundi au samedi, de 9&nbsp;h à 17&nbsp;h.</p>
+          <div class="faq__help-btns">
+            <a class="btn btn--amber" href="https://wa.me/212755846785" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Écrire sur WhatsApp</span></a>
+            <a class="btn btn--line" href="tel:+212536380766"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>Appeler</span><span class="btn__num" dir="ltr">05 36 38 07 66</span></a>
+          </div>
+        </aside>
+      </div>
       <div class="faq__list">
-        <details class="faq__item" open>
-          <summary><h3>Qui doit avoir la carte professionnelle de conducteur&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
-          <p>La carte professionnelle est exigée pour transporter des personnes ou des marchandises&nbsp;: taxi, minibus, autocar ou poids lourd.</p>
+        <details class="faq__item" name="faq" open>
+          <summary><span class="faq__n" aria-hidden="true">01</span><h3>Qui doit avoir la carte professionnelle de conducteur&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>La carte professionnelle est exigée pour transporter des personnes ou des marchandises&nbsp;: taxi, minibus, autocar ou poids lourd.</p></div>
         </details>
-        <details class="faq__item">
-          <summary><h3>Quelles formations propose le centre à Nador&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
-          <p>Quatre formations à la carte professionnelle&nbsp;: taxi (petit et grand taxi), minibus (transport touristique et du personnel), autocar (transport de voyageurs) et poids lourd (transport de marchandises).</p>
+        <details class="faq__item" name="faq">
+          <summary><span class="faq__n" aria-hidden="true">02</span><h3>Quelles formations propose le centre à Nador&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Quatre formations à la carte professionnelle&nbsp;: taxi (petit et grand taxi), minibus (transport touristique et du personnel), autocar (transport de voyageurs) et poids lourd (transport de marchandises).</p></div>
         </details>
-        <details class="faq__item">
-          <summary><h3>Que contient la formation&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
-          <p>Quatre chapitres&nbsp;: contrôle quotidien du véhicule, mécanique de base, sécurité routière et conduite à tenir en cas d'accident. Cours théoriques en salle et mises en pratique, avec un support de cours remis à chaque stagiaire.</p>
+        <details class="faq__item" name="faq">
+          <summary><span class="faq__n" aria-hidden="true">03</span><h3>Que contient la formation&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Quatre chapitres&nbsp;: contrôle quotidien du véhicule, mécanique de base, sécurité routière et conduite à tenir en cas d'accident. Cours théoriques en salle et mises en pratique, avec un support de cours remis à chaque stagiaire.</p></div>
         </details>
-        <details class="faq__item">
-          <summary><h3>Quels documents <span>faut-il</span> pour s'inscrire&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
-          <p>Une copie de la CIN, une copie du permis de conduire, des photos d'identité et un certificat médical. Cette liste est indicative&nbsp;: elle est confirmée à l'inscription.</p>
+        <details class="faq__item" name="faq">
+          <summary><span class="faq__n" aria-hidden="true">04</span><h3>Quels documents <span>faut-il</span> pour s'inscrire&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Une copie de la CIN, une copie du permis de conduire, des photos d'identité et un certificat médical. Cette liste est indicative&nbsp;: elle est confirmée à l'inscription.</p></div>
         </details>
-        <details class="faq__item">
-          <summary><h3>Comment s'inscrire au C.F.C.P Marchica&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
-          <p>Passez au centre ou écrivez-nous sur WhatsApp au 07&nbsp;55&nbsp;84&nbsp;67&nbsp;85. On vous oriente vers la formation qui correspond à votre véhicule, vous déposez votre dossier et on vérifie avec vous qu'il est complet.</p>
+        <details class="faq__item" name="faq">
+          <summary><span class="faq__n" aria-hidden="true">05</span><h3>Comment s'inscrire au C.F.C.P Marchica&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Passez au centre ou écrivez-nous sur WhatsApp au 07&nbsp;55&nbsp;84&nbsp;67&nbsp;85. On vous oriente vers la formation qui correspond à votre véhicule, vous déposez votre dossier et on vérifie avec vous qu'il est complet.</p></div>
         </details>
-        <details class="faq__item">
-          <summary><h3>Quel est le tarif et quand commence la prochaine session&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
-          <p>Les tarifs et la date de la prochaine session vous sont communiqués au centre, par WhatsApp ou par téléphone au 05&nbsp;36&nbsp;38&nbsp;07&nbsp;66.</p>
+        <details class="faq__item" name="faq">
+          <summary><span class="faq__n" aria-hidden="true">06</span><h3>Quel est le tarif et quand commence la prochaine session&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Les tarifs et la date de la prochaine session vous sont communiqués au centre, par WhatsApp ou par téléphone au 05&nbsp;36&nbsp;38&nbsp;07&nbsp;66.</p></div>
         </details>
-        <details class="faq__item">
-          <summary><h3>Où se trouve le centre et quels sont ses horaires&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
-          <p>À Hay El Matar, à côté de Diamanda&nbsp;: Appt 5, Lot Alsaada Imm Ben Amar, 62000 Nador. Le centre est ouvert du lundi au samedi, de 9&nbsp;h à 17&nbsp;h.</p>
+        <details class="faq__item" name="faq">
+          <summary><span class="faq__n" aria-hidden="true">07</span><h3>Où se trouve le centre et quels sont ses horaires&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>À Hay El Matar, à côté de Diamanda&nbsp;: Appt 5, Lot Alsaada Imm Ben Amar, 62000 Nador. Le centre est ouvert du lundi au samedi, de 9&nbsp;h à 17&nbsp;h.</p></div>
         </details>
       </div>
     </div>

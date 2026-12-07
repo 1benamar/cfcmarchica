@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="image" href="/assets/video/clip-bus.webp" fetchpriority="high">
-<link rel="stylesheet" href="/styles.css?v=20261207-1">
+<link rel="stylesheet" href="/styles.css?v=20261207-3">
 <script>
 document.documentElement.classList.add("js");
 </script>
@@ -304,24 +304,28 @@ document.documentElement.classList.add("js");
       </figure>
       <ol class="vehicles" role="list">
         <li class="vehicle" data-vehicle="taxi">
+          <span class="vehicle__draw" aria-hidden="true"><svg class="plate__v" viewBox="0 0 43 15" style="--w:43"><use href="#v-taxi" width="43" height="15"/></svg></span>
           <h3 data-i18n="v1.t">سيارة الأجرة</h3>
           <p class="vehicle__sub" data-i18n="v1.s">الطاكسي الصغير والكبير</p>
           <p data-i18n="v1.d">داخل المدينة أو بين المدن، ركابك يعتمدون على سياقتك.</p>
           <a class="link" href="#ecrire" data-choose="taxi"><span data-i18n="choose">اختر هذا التكوين</span><svg class="ico ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </li>
         <li class="vehicle" data-vehicle="minibus">
+          <span class="vehicle__draw" aria-hidden="true"><svg class="plate__v" viewBox="0 0 60 26" style="--w:60"><use href="#v-minibus" width="60" height="26"/></svg></span>
           <h3 data-i18n="v4.t">الحافلة الصغيرة</h3>
           <p class="vehicle__sub" data-i18n="v4.s">النقل السياحي ونقل المستخدمين</p>
           <p data-i18n="v4.d">سياح أو مستخدمون: رحلة آمنة ودقيقة في الموعد ومريحة.</p>
           <a class="link" href="#ecrire" data-choose="minibus"><span data-i18n="choose">اختر هذا التكوين</span><svg class="ico ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </li>
         <li class="vehicle" data-vehicle="autocar">
+          <span class="vehicle__draw" aria-hidden="true"><svg class="plate__v" viewBox="0 0 120 36" style="--w:120"><use href="#v-autocar" width="120" height="36"/></svg></span>
           <h3 data-i18n="v2.t">الحافلة</h3>
           <p class="vehicle__sub" data-i18n="v2.s">نقل المسافرين</p>
           <p data-i18n="v2.d">عشرات الركاب على متنها: السلامة قبل كل شيء.</p>
           <a class="link" href="#ecrire" data-choose="autocar"><span data-i18n="choose">اختر هذا التكوين</span><svg class="ico ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </li>
         <li class="vehicle" data-vehicle="poids">
+          <span class="vehicle__draw" aria-hidden="true"><svg class="plate__v" viewBox="0 0 165 40" style="--w:165"><use href="#v-poids" width="165" height="40"/></svg></span>
           <h3 data-i18n="v3.t">الوزن الثقيل</h3>
           <p class="vehicle__sub" data-i18n="v3.s">نقل البضائع</p>
           <p data-i18n="v3.d">الشحن والفرملة والزوايا الميتة: التحكم في مركبة تزن عدة أطنان.</p>
@@ -466,38 +470,48 @@ document.documentElement.classList.add("js");
        respuesta, cambiarla también en el bloque FAQPage del <head> y en la página francesa. -->
   <section class="sec faq" id="questions" aria-labelledby="t-faq">
     <div class="wrap faq__grid">
-      <header class="sec__head sec__head--start">
-        <h2 id="t-faq">أسئلة شائعة حول البطاقة المهنية</h2>
-        <p>لديك سؤال آخر؟ <a class="faq__wa" href="https://wa.me/212755846785" target="_blank" rel="noopener">راسلنا على واتساب</a>.</p>
-      </header>
+      <div class="faq__side">
+        <header class="sec__head sec__head--start">
+          <h2 id="t-faq">أسئلة شائعة حول البطاقة المهنية</h2>
+          <p>أهم ما يجب معرفته قبل التسجيل.</p>
+        </header>
+        <aside class="faq__help">
+          <p class="faq__help-t">لديك سؤال آخر؟</p>
+          <p>المركز مفتوح من الاثنين إلى السبت، من 9 صباحاً إلى 5 مساءً.</p>
+          <div class="faq__help-btns">
+            <a class="btn btn--amber" href="https://wa.me/212755846785" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>راسلنا على واتساب</span></a>
+            <a class="btn btn--line" href="tel:+212536380766"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>اتصل</span><span class="btn__num" dir="ltr">05 36 38 07 66</span></a>
+          </div>
+        </aside>
+      </div>
       <div class="faq__list">
-        <details class="faq__item" open>
-          <summary><h3>من يحتاج إلى البطاقة المهنية للسائق؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
-          <p>البطاقة المهنية ضرورية لنقل الأشخاص أو البضائع: سيارة الأجرة، الحافلة الصغيرة، الحافلة أو الوزن الثقيل.</p>
+        <details class="faq__item" name="faq" open>
+          <summary><span class="faq__n" aria-hidden="true">01</span><h3>من يحتاج إلى البطاقة المهنية للسائق؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>البطاقة المهنية ضرورية لنقل الأشخاص أو البضائع: سيارة الأجرة، الحافلة الصغيرة، الحافلة أو الوزن الثقيل.</p></div>
         </details>
-        <details class="faq__item">
-          <summary><h3>ما هي التكوينات التي يقدمها المركز بالناظور؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
-          <p>أربعة تكوينات للبطاقة المهنية: سيارة الأجرة (الطاكسي الصغير والكبير)، الحافلة الصغيرة (النقل السياحي ونقل المستخدمين)، الحافلة (نقل المسافرين) والوزن الثقيل (نقل البضائع).</p>
+        <details class="faq__item" name="faq">
+          <summary><span class="faq__n" aria-hidden="true">02</span><h3>ما هي التكوينات التي يقدمها المركز بالناظور؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>أربعة تكوينات للبطاقة المهنية: سيارة الأجرة (الطاكسي الصغير والكبير)، الحافلة الصغيرة (النقل السياحي ونقل المستخدمين)، الحافلة (نقل المسافرين) والوزن الثقيل (نقل البضائع).</p></div>
         </details>
-        <details class="faq__item">
-          <summary><h3>ماذا يتضمن التكوين؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
-          <p>أربعة محاور: الفحص اليومي للمركبة، أساسيات الميكانيك، السلامة الطرقية والتصرف عند وقوع حادث. دروس نظرية في القاعة وتمارين تطبيقية، مع دعامة دراسية لكل متدرب.</p>
+        <details class="faq__item" name="faq">
+          <summary><span class="faq__n" aria-hidden="true">03</span><h3>ماذا يتضمن التكوين؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>أربعة محاور: الفحص اليومي للمركبة، أساسيات الميكانيك، السلامة الطرقية والتصرف عند وقوع حادث. دروس نظرية في القاعة وتمارين تطبيقية، مع دعامة دراسية لكل متدرب.</p></div>
         </details>
-        <details class="faq__item">
-          <summary><h3>ما هي الوثائق المطلوبة للتسجيل؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
-          <p>نسخة من البطاقة الوطنية للتعريف، نسخة من رخصة السياقة، صور شمسية وشهادة طبية. هذه اللائحة إرشادية وتُؤكَّد عند التسجيل.</p>
+        <details class="faq__item" name="faq">
+          <summary><span class="faq__n" aria-hidden="true">04</span><h3>ما هي الوثائق المطلوبة للتسجيل؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>نسخة من البطاقة الوطنية للتعريف، نسخة من رخصة السياقة، صور شمسية وشهادة طبية. هذه اللائحة إرشادية وتُؤكَّد عند التسجيل.</p></div>
         </details>
-        <details class="faq__item">
-          <summary><h3>كيف أسجّل في مركز مارشيكا؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
-          <p>زرنا في المركز أو راسلنا على واتساب على الرقم <span dir="ltr">07 55 84 67 85</span>. نوجّهك إلى التكوين المناسب لمركبتك، ثم تقدّم ملفك ونتحقق معك من أنه كامل.</p>
+        <details class="faq__item" name="faq">
+          <summary><span class="faq__n" aria-hidden="true">05</span><h3>كيف أسجّل في مركز مارشيكا؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>زرنا في المركز أو راسلنا على واتساب على الرقم <span dir="ltr">07 55 84 67 85</span>. نوجّهك إلى التكوين المناسب لمركبتك، ثم تقدّم ملفك ونتحقق معك من أنه كامل.</p></div>
         </details>
-        <details class="faq__item">
-          <summary><h3>ما هو ثمن التكوين ومتى تبدأ الدورة المقبلة؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
-          <p>نخبرك بالأثمنة وبتاريخ الدورة المقبلة في المركز، على واتساب أو بالهاتف على الرقم <span dir="ltr">05 36 38 07 66</span>.</p>
+        <details class="faq__item" name="faq">
+          <summary><span class="faq__n" aria-hidden="true">06</span><h3>ما هو ثمن التكوين ومتى تبدأ الدورة المقبلة؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>نخبرك بالأثمنة وبتاريخ الدورة المقبلة في المركز، على واتساب أو بالهاتف على الرقم <span dir="ltr">05 36 38 07 66</span>.</p></div>
         </details>
-        <details class="faq__item">
-          <summary><h3>أين يوجد المركز وما هي أوقات العمل؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
-          <p>في حي المطار، بجانب ديامندا: شقة 5، عمارة بن عمار، تجزئة السعادة، 62000 الناظور. المركز مفتوح من الاثنين إلى السبت، من 9 صباحاً إلى 5 مساءً.</p>
+        <details class="faq__item" name="faq">
+          <summary><span class="faq__n" aria-hidden="true">07</span><h3>أين يوجد المركز وما هي أوقات العمل؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>في حي المطار، بجانب ديامندا: شقة 5، عمارة بن عمار، تجزئة السعادة، 62000 الناظور. المركز مفتوح من الاثنين إلى السبت، من 9 صباحاً إلى 5 مساءً.</p></div>
         </details>
       </div>
     </div>
