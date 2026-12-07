@@ -792,3 +792,28 @@ html[lang="ar"] .sec h2, html[lang="ar"] .regles h2 { letter-spacing: 0; }
 @keyframes live { 0%, 100% { box-shadow: 0 0 0 0 rgba(31, 110, 102, .45); } 50% { box-shadow: 0 0 0 6px rgba(31, 110, 102, 0); } }
 .captura .hdr__progress { transform: scaleX(0) !important; }
 .captura .ruler, .captura .rule__n, .captura .contact__photo img, .captura .a-run { clip-path: none !important; transform: none !important; opacity: 1 !important; }
+
+/* ============ Preguntas frecuentes (7-12-2026) ============ */
+.faq { background: var(--white); }
+.faq__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+.faq .sec__head { max-width: 26rem; position: sticky; top: 112px; }
+.faq__wa { color: var(--lagoon-700); font-weight: 600; text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.faq__wa:hover { color: var(--lagoon-600); }
+.faq__list { border-bottom: 1px solid var(--line); }
+.faq__item { border-top: 1px solid var(--line); }
+.faq__item summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; padding-block: 22px; cursor: pointer; list-style: none; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.faq__item h3 { font-size: 1.1875rem; line-height: 1.35; font-weight: 600; }
+.faq__item h3 span { white-space: nowrap; }
+.faq__item summary:hover h3 { color: var(--lagoon-700); }
+.faq__mark { position: relative; width: 16px; height: 16px; flex: none; }
+.faq__mark::before, .faq__mark::after { content: ""; position: absolute; inset-inline-start: 0; top: 7px; width: 16px; height: 2px; border-radius: 1px; background: var(--amber); transition: transform .25s var(--ease); }
+.faq__mark::after { transform: rotate(90deg); }
+.faq__item[open] .faq__mark::after { transform: rotate(0deg); }
+.faq__item > p { max-width: 38rem; padding-bottom: 24px; color: var(--ink-2); font-size: 1.0625rem; }
+@media (max-width: 960px) {
+  .faq__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .faq .sec__head { position: static; max-width: 34rem; }
+}
+@media (prefers-reduced-motion: reduce) { .faq__mark::before, .faq__mark::after { transition: none; } }

@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/video/clip-bus.webp" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261206-1">
+<link rel="stylesheet" href="styles.css?v=20261207-1">
 <script>
 document.documentElement.classList.add("js");
 /* los enlaces antiguos ?lang=ar llevan a la pagina arabe */
@@ -57,6 +57,7 @@ if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location
     "addressCountry": "MA"
   },
   "geo": { "@type": "GeoCoordinates", "latitude": 35.1509418, "longitude": -2.9121367 },
+  "areaServed": { "@type": "City", "name": "Nador" },
   "hasMap": "https://maps.google.com/?cid=1583804197478910646",
   "openingHoursSpecification": [{
     "@type": "OpeningHoursSpecification",
@@ -75,6 +76,71 @@ if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location
     ]
   },
   "sameAs": ["https://www.instagram.com/cfcmarchica/"]
+}
+</script>
+<script type="application/ld+json" data-faq>
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "fr",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Qui doit avoir la carte professionnelle de conducteur ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La carte professionnelle est exigée pour transporter des personnes ou des marchandises : taxi, minibus, autocar ou poids lourd."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quelles formations propose le centre à Nador ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quatre formations à la carte professionnelle : taxi (petit et grand taxi), minibus (transport touristique et du personnel), autocar (transport de voyageurs) et poids lourd (transport de marchandises)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Que contient la formation ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quatre chapitres : contrôle quotidien du véhicule, mécanique de base, sécurité routière et conduite à tenir en cas d'accident. Cours théoriques en salle et mises en pratique, avec un support de cours remis à chaque stagiaire."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quels documents faut-il pour s'inscrire ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Une copie de la CIN, une copie du permis de conduire, des photos d'identité et un certificat médical. Cette liste est indicative : elle est confirmée à l'inscription."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment s'inscrire au C.F.C.P Marchica ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Passez au centre ou écrivez-nous sur WhatsApp au 07 55 84 67 85. On vous oriente vers la formation qui correspond à votre véhicule, vous déposez votre dossier et on vérifie avec vous qu'il est complet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quel est le tarif et quand commence la prochaine session ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Les tarifs et la date de la prochaine session vous sont communiqués au centre, par WhatsApp ou par téléphone au 05 36 38 07 66."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Où se trouve le centre et quels sont ses horaires ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "À Hay El Matar, à côté de Diamanda : Appt 5, Lot Alsaada Imm Ben Amar, 62000 Nador. Le centre est ouvert du lundi au samedi, de 9 h à 17 h."
+   }
+  }
+ ]
 }
 </script>
 </head>
@@ -391,6 +457,47 @@ if (/[?&]lang=ar(&|$)/.test(location.search)) location.replace("/ar/" + location
           <li><label class="check"><input type="checkbox" value="photos"><span class="check__box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span><span data-i18n="d3">Photos d'identité</span></label></li>
           <li><label class="check"><input type="checkbox" value="medical"><span class="check__box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span><span data-i18n="d4">Certificat médical</span></label></li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas frecuentes: solo datos que ya están en la página. Si cambia una
+       respuesta, cambiarla también en el bloque FAQPage del <head> y en /ar/. -->
+  <section class="sec faq" id="questions" aria-labelledby="t-faq">
+    <div class="wrap faq__grid">
+      <header class="sec__head sec__head--start">
+        <h2 id="t-faq">Questions fréquentes sur la carte professionnelle</h2>
+        <p>Une autre question&nbsp;? <a class="faq__wa" href="https://wa.me/212755846785" target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a>.</p>
+      </header>
+      <div class="faq__list">
+        <details class="faq__item" open>
+          <summary><h3>Qui doit avoir la carte professionnelle de conducteur&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <p>La carte professionnelle est exigée pour transporter des personnes ou des marchandises&nbsp;: taxi, minibus, autocar ou poids lourd.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>Quelles formations propose le centre à Nador&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <p>Quatre formations à la carte professionnelle&nbsp;: taxi (petit et grand taxi), minibus (transport touristique et du personnel), autocar (transport de voyageurs) et poids lourd (transport de marchandises).</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>Que contient la formation&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <p>Quatre chapitres&nbsp;: contrôle quotidien du véhicule, mécanique de base, sécurité routière et conduite à tenir en cas d'accident. Cours théoriques en salle et mises en pratique, avec un support de cours remis à chaque stagiaire.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>Quels documents <span>faut-il</span> pour s'inscrire&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <p>Une copie de la CIN, une copie du permis de conduire, des photos d'identité et un certificat médical. Cette liste est indicative&nbsp;: elle est confirmée à l'inscription.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>Comment s'inscrire au C.F.C.P Marchica&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <p>Passez au centre ou écrivez-nous sur WhatsApp au 07&nbsp;55&nbsp;84&nbsp;67&nbsp;85. On vous oriente vers la formation qui correspond à votre véhicule, vous déposez votre dossier et on vérifie avec vous qu'il est complet.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>Quel est le tarif et quand commence la prochaine session&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <p>Les tarifs et la date de la prochaine session vous sont communiqués au centre, par WhatsApp ou par téléphone au 05&nbsp;36&nbsp;38&nbsp;07&nbsp;66.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>Où se trouve le centre et quels sont ses horaires&nbsp;?</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <p>À Hay El Matar, à côté de Diamanda&nbsp;: Appt 5, Lot Alsaada Imm Ben Amar, 62000 Nador. Le centre est ouvert du lundi au samedi, de 9&nbsp;h à 17&nbsp;h.</p>
+        </details>
       </div>
     </div>
   </section>

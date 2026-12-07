@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="image" href="/assets/video/clip-bus.webp" fetchpriority="high">
-<link rel="stylesheet" href="/styles.css?v=20261206-1">
+<link rel="stylesheet" href="/styles.css?v=20261207-1">
 <script>
 document.documentElement.classList.add("js");
 </script>
@@ -58,6 +58,7 @@ document.documentElement.classList.add("js");
     "addressCountry": "MA"
   },
   "geo": { "@type": "GeoCoordinates", "latitude": 35.1509418, "longitude": -2.9121367 },
+  "areaServed": { "@type": "City", "name": "Nador" },
   "hasMap": "https://maps.google.com/?cid=1583804197478910646",
   "openingHoursSpecification": [{
     "@type": "OpeningHoursSpecification",
@@ -76,6 +77,71 @@ document.documentElement.classList.add("js");
     ]
   },
   "sameAs": ["https://www.instagram.com/cfcmarchica/"]
+}
+</script>
+<script type="application/ld+json" data-faq>
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ar",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "من يحتاج إلى البطاقة المهنية للسائق؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "البطاقة المهنية ضرورية لنقل الأشخاص أو البضائع: سيارة الأجرة، الحافلة الصغيرة، الحافلة أو الوزن الثقيل."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ما هي التكوينات التي يقدمها المركز بالناظور؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "أربعة تكوينات للبطاقة المهنية: سيارة الأجرة (الطاكسي الصغير والكبير)، الحافلة الصغيرة (النقل السياحي ونقل المستخدمين)، الحافلة (نقل المسافرين) والوزن الثقيل (نقل البضائع)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ماذا يتضمن التكوين؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "أربعة محاور: الفحص اليومي للمركبة، أساسيات الميكانيك، السلامة الطرقية والتصرف عند وقوع حادث. دروس نظرية في القاعة وتمارين تطبيقية، مع دعامة دراسية لكل متدرب."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ما هي الوثائق المطلوبة للتسجيل؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "نسخة من البطاقة الوطنية للتعريف، نسخة من رخصة السياقة، صور شمسية وشهادة طبية. هذه اللائحة إرشادية وتُؤكَّد عند التسجيل."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "كيف أسجّل في مركز مارشيكا؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "زرنا في المركز أو راسلنا على واتساب على الرقم 07 55 84 67 85. نوجّهك إلى التكوين المناسب لمركبتك، ثم تقدّم ملفك ونتحقق معك من أنه كامل."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ما هو ثمن التكوين ومتى تبدأ الدورة المقبلة؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "نخبرك بالأثمنة وبتاريخ الدورة المقبلة في المركز، على واتساب أو بالهاتف على الرقم 05 36 38 07 66."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "أين يوجد المركز وما هي أوقات العمل؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "في حي المطار، بجانب ديامندا: شقة 5، عمارة بن عمار، تجزئة السعادة، 62000 الناظور. المركز مفتوح من الاثنين إلى السبت، من 9 صباحاً إلى 5 مساءً."
+   }
+  }
+ ]
 }
 </script>
 </head>
@@ -392,6 +458,47 @@ document.documentElement.classList.add("js");
           <li><label class="check"><input type="checkbox" value="photos"><span class="check__box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span><span data-i18n="d3">صور شمسية</span></label></li>
           <li><label class="check"><input type="checkbox" value="medical"><span class="check__box" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span><span data-i18n="d4">شهادة طبية</span></label></li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas frecuentes: solo datos que ya están en la página. Si cambia una
+       respuesta, cambiarla también en el bloque FAQPage del <head> y en la página francesa. -->
+  <section class="sec faq" id="questions" aria-labelledby="t-faq">
+    <div class="wrap faq__grid">
+      <header class="sec__head sec__head--start">
+        <h2 id="t-faq">أسئلة شائعة حول البطاقة المهنية</h2>
+        <p>لديك سؤال آخر؟ <a class="faq__wa" href="https://wa.me/212755846785" target="_blank" rel="noopener">راسلنا على واتساب</a>.</p>
+      </header>
+      <div class="faq__list">
+        <details class="faq__item" open>
+          <summary><h3>من يحتاج إلى البطاقة المهنية للسائق؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <p>البطاقة المهنية ضرورية لنقل الأشخاص أو البضائع: سيارة الأجرة، الحافلة الصغيرة، الحافلة أو الوزن الثقيل.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>ما هي التكوينات التي يقدمها المركز بالناظور؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <p>أربعة تكوينات للبطاقة المهنية: سيارة الأجرة (الطاكسي الصغير والكبير)، الحافلة الصغيرة (النقل السياحي ونقل المستخدمين)، الحافلة (نقل المسافرين) والوزن الثقيل (نقل البضائع).</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>ماذا يتضمن التكوين؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <p>أربعة محاور: الفحص اليومي للمركبة، أساسيات الميكانيك، السلامة الطرقية والتصرف عند وقوع حادث. دروس نظرية في القاعة وتمارين تطبيقية، مع دعامة دراسية لكل متدرب.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>ما هي الوثائق المطلوبة للتسجيل؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <p>نسخة من البطاقة الوطنية للتعريف، نسخة من رخصة السياقة، صور شمسية وشهادة طبية. هذه اللائحة إرشادية وتُؤكَّد عند التسجيل.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>كيف أسجّل في مركز مارشيكا؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <p>زرنا في المركز أو راسلنا على واتساب على الرقم <span dir="ltr">07 55 84 67 85</span>. نوجّهك إلى التكوين المناسب لمركبتك، ثم تقدّم ملفك ونتحقق معك من أنه كامل.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>ما هو ثمن التكوين ومتى تبدأ الدورة المقبلة؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <p>نخبرك بالأثمنة وبتاريخ الدورة المقبلة في المركز، على واتساب أو بالهاتف على الرقم <span dir="ltr">05 36 38 07 66</span>.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>أين يوجد المركز وما هي أوقات العمل؟</h3><span class="faq__mark" aria-hidden="true"></span></summary>
+          <p>في حي المطار، بجانب ديامندا: شقة 5، عمارة بن عمار، تجزئة السعادة، 62000 الناظور. المركز مفتوح من الاثنين إلى السبت، من 9 صباحاً إلى 5 مساءً.</p>
+        </details>
       </div>
     </div>
   </section>
